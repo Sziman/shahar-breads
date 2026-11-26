@@ -17,6 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="הלחמים של שחר – לחמי מחמצת טריים בעבודת יד">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Varela+Round&display=swap" rel="stylesheet">
@@ -139,6 +140,9 @@ h1{font-size:clamp(24px,min(4.2svh,9vw),46px)}
 button.btn{border:0;cursor:pointer}
 .linkbtn{background:none;border:0;color:#5c3d2b;text-decoration:underline;font:inherit;font-size:16px;cursor:pointer;padding:6px}
 .dlg a.btn{color:#2a160c;text-align:center}
+.wait .menu{visibility:hidden}
+.loadnote{display:none;text-align:center;font-size:clamp(15px,2.4svh,18px);color:#5c3d2b;padding:10px 0}
+.wait .loadnote{display:block}
 </style>
 </head>
 <body>
@@ -157,6 +161,7 @@ button.btn{border:0;cursor:pointer}
     </div>
     
    
+    <div class="loadnote" id="loadnote" role="status">טוען מוצרים…</div>
     <ul class="menu" id="menu">
       <li class="total"><span class="name">סה״כ</span><span class="dots"></span><span class="price" id="total">0 ש״ח</span></li>
     </ul>
@@ -185,6 +190,13 @@ button.btn{border:0;cursor:pointer}
   var NONE='ללא תוספת';
     var MENU={"products": [{"name": "לחם הבית", "price": 28, "counts": true, "options": ["אגוזים", "עגבניות מיובשות", "זיתים"], "optPrice": 4}, {"name": "לחם כוסמין", "price": 30, "counts": true, "options": []}, {"name": "פוקצ׳ה", "price": 25, "counts": false, "options": ["עגבניות שרי", "פלפלים", "זיתים"]}], "limit": 24, "pay": {"text": "תודה {שם}! סכום לתשלום: {סכום} ש״ח. מספר הזמנה: {קוד}. אפשר לשלם בביט למספר 0507774699 (ציין/י את מספר ההזמנה), או במזומן באיסוף.", "link": "", "button": "לתשלום"}};   /* ברירת מחדל. מתעדכן מהגליון (לשונית "מוצרים") */
   var remaining=null;
+  var MENU_KEY='sb_menu', waiting=true;
+  try{
+    var cm=JSON.parse(localStorage.getItem(MENU_KEY)||'null');
+    if(cm && cm.products && cm.products.length){ MENU={products:cm.products,limit:cm.limit,pay:cm.pay||MENU.pay}; if(typeof cm.remaining==='number'){ remaining=cm.remaining; } waiting=false; }
+  }catch(e){}
+  function endWait(){ if(waiting){ waiting=false; } document.body.classList.remove('wait'); }
+  if(waiting){ document.body.classList.add('wait'); setTimeout(endWait,4000); }
   var menuEl=document.getElementById('menu'), totalRow=menuEl.querySelector('li.total'), totalEl=document.getElementById('total');
   var btn=document.getElementById('order'), nameEl=document.getElementById('cname'), hpEl=document.getElementById('hp');
   var badgeEl=document.querySelector('.badge'), noteEl=document.querySelector('.note2');
@@ -355,8 +367,10 @@ button.btn{border:0;cursor:pointer}
     var next={products:d.products.map(function(p){ return {name:String(p.name),price:Number(p.price),counts:!!p.counts,options:p.options||[],optPrice:Number(p.optPrice)||0}; }),limit:d.limit,pay:d.pay||MENU.pay};
     var changed=JSON.stringify(next.products)!==JSON.stringify(MENU.products);
     MENU=next; remaining=(typeof d.remaining==='number')?d.remaining:remaining;
+    try{ localStorage.setItem(MENU_KEY,JSON.stringify({products:next.products,limit:next.limit,pay:next.pay,remaining:remaining})); }catch(e){}
     if(changed){ buildMenu(); }
     render();
+    endWait();
   }
   window.__menu=applyMenu;
   function loadMenu(){
