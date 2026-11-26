@@ -196,7 +196,7 @@ button.btn{border:0;cursor:pointer}
     if(cm && cm.products && cm.products.length){ MENU={products:cm.products,limit:cm.limit,pay:cm.pay||MENU.pay}; if(typeof cm.remaining==='number'){ remaining=cm.remaining; } waiting=false; }
   }catch(e){}
   function endWait(){ if(waiting){ waiting=false; } document.body.classList.remove('wait'); }
-  if(waiting){ document.body.classList.add('wait'); setTimeout(endWait,4000); }
+  if(waiting){ document.body.classList.add('wait'); setTimeout(endWait,12000); }
   var menuEl=document.getElementById('menu'), totalRow=menuEl.querySelector('li.total'), totalEl=document.getElementById('total');
   var btn=document.getElementById('order'), nameEl=document.getElementById('cname'), hpEl=document.getElementById('hp');
   var badgeEl=document.querySelector('.badge'), noteEl=document.querySelector('.note2');
