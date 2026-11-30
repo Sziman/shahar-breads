@@ -166,8 +166,8 @@ button.btn{border:0;cursor:pointer}
       <li class="total"><span class="name">סה״כ</span><span class="dots"></span><span class="price" id="total">0 ש״ח</span></li>
     </ul>
     <p class="note2">הזמנות עד יום שני בערב. איסוף ביום חמישי בערב מבית משפחת זימאן</p>
-    <p class="note2" id="addnote" hidden></p>
     <p class="note2">לתוספות נוספות או להרכב קמחים אחר, אפשר לפנות לשחר.</p>
+    <p class="note2" id="addnote" hidden></p>
     <div class="cta">
       <label class="nm"><span class="sr">שם להזמנה</span><input id="cname" type="text" maxlength="40" autocomplete="name" placeholder="השם שלכם"></label>
       <input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -189,7 +189,7 @@ button.btn{border:0;cursor:pointer}
   var ORDERS_URL='https://script.google.com/macros/s/AKfycbw_Az4rvm2aHZuBawF0OSTHEHokJLh8UG3KjhPxFDaXzjVGTr5JLcyR9HA124ZWXN96lw/exec';
   var WA='https://wa.me/972507774699?text=';
   var NONE='ללא תוספת';
-    var MENU={"products": [{"name": "לחם הבית", "price": 28, "counts": true, "options": []}, {"name": "לחם אגוזים", "price": 32, "counts": true, "options": []}, {"name": "לחם כוסמין", "price": 30, "counts": true, "options": []}, {"name": "פוקצ׳ה", "price": 25, "counts": false, "options": []}], "limit": 24, "pay": {"text": "תודה {שם}! סכום לתשלום: {סכום} ש״ח. מספר הזמנה: {קוד}. אפשר לשלם בביט למספר 0507774699 (ציין/י את מספר ההזמנה), או במזומן באיסוף.", "link": "", "button": "לתשלום"}};   /* ברירת מחדל. מתעדכן מהגליון (לשונית "מוצרים") */
+    var MENU={"products": [{"name": "לחם הבית", "price": 28, "counts": true, "options": [], "optPrice": 4}, {"name": "לחם אגוזים", "price": 32, "counts": true, "options": []}, {"name": "לחם כוסמין", "price": 30, "counts": true, "options": []}, {"name": "פוקצ׳ה", "price": 25, "counts": false, "options": []}], "limit": 24, "pay": {"text": "תודה {שם}! סכום לתשלום: {סכום} ש״ח. מספר הזמנה: {קוד}. אפשר לשלם בביט למספר 0507774699 (ציין/י את מספר ההזמנה), או במזומן באיסוף.", "link": "", "button": "לתשלום"}};   /* ברירת מחדל. מתעדכן מהגליון (לשונית "מוצרים") */
   var remaining=null;
   var MENU_KEY='sb_menu', waiting=true;
   try{
