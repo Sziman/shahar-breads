@@ -300,7 +300,7 @@ button.btn{border:0;cursor:pointer}
     var an=document.getElementById('addnote'); an.hidden=!ap.length; an.textContent=ap.length?('תוספת ללחם: '+ap[0].optPrice+' ש״ח לכיכר'):'';
     cart={lines:lines,items:items,total:total};
     totalEl.textContent=total+' ש״ח';
-    badgeEl.textContent = closed ? 'הלחמים אזלו' : (remaining!==null && remaining<=6 && hasCounting) ? (remaining===1 ? 'נותר לחם אחד' : 'נותרו '+remaining+' לחמים') : 'המלאי מוגבל';
+    badgeEl.textContent = closed ? 'המלאי אזל' : (remaining!==null && remaining<=6 && hasCounting) ? (remaining===1 ? 'נותר לחם אחד' : 'נותרו '+remaining+' לחמים') : 'המלאי מוגבל';
     if(closed){ btn.setAttribute('aria-disabled','true'); btn.textContent='המלאי נגמר, נסו בשבוע הבא'; }
     else if(total>0){ btn.removeAttribute('aria-disabled'); btn.textContent='שלח הזמנה'; }
     else { btn.setAttribute('aria-disabled','true'); btn.textContent='בחרו מוצרים להזמנה'; }
