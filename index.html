@@ -201,6 +201,7 @@ button.btn{border:0;cursor:pointer}
   var menuEl=document.getElementById('menu'), totalRow=menuEl.querySelector('li.total'), totalEl=document.getElementById('total');
   var btn=document.getElementById('order'), nameEl=document.getElementById('cname'), hpEl=document.getElementById('hp');
   var badgeEl=document.querySelector('.badge'), noteEl=document.querySelector('.note2');
+  try{ if(cm && cm.info){ noteEl.textContent=cm.info; } }catch(e){}
   var ov=document.getElementById('ov'), dTitle=document.getElementById('dt'), dBody=document.getElementById('dbody'), dAct=document.getElementById('dact');
   var rows=[], saved={}, cart={lines:[],items:[],total:0}, focusKey=null, current=null;
 
@@ -369,7 +370,8 @@ button.btn{border:0;cursor:pointer}
     var next={products:d.products.map(function(p){ return {name:String(p.name),price:Number(p.price),counts:!!p.counts,options:p.options||[],optPrice:Number(p.optPrice)||0}; }),limit:d.limit,pay:d.pay||MENU.pay};
     var changed=JSON.stringify(next.products)!==JSON.stringify(MENU.products);
     MENU=next; remaining=(typeof d.remaining==='number')?d.remaining:remaining;
-    try{ localStorage.setItem(MENU_KEY,JSON.stringify({products:next.products,limit:next.limit,pay:next.pay,remaining:remaining})); }catch(e){}
+    if(d.info){ noteEl.textContent=d.info; }
+    try{ localStorage.setItem(MENU_KEY,JSON.stringify({products:next.products,limit:next.limit,pay:next.pay,remaining:remaining,info:d.info||''})); }catch(e){}
     if(changed){ buildMenu(); }
     render();
     endWait();
