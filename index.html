@@ -82,6 +82,7 @@ li.on .q{color:#b8501a}
 .note2{margin:0;font-size:clamp(13px,2.1svh,16px);color:#5c3d2b;border-top:1px solid #d8bf86;padding-top:clamp(6px,1.2svh,12px)}
 .qty button:disabled{opacity:.35;cursor:not-allowed}
 .btn[aria-disabled="true"]{opacity:.5;box-shadow:none;cursor:not-allowed;filter:grayscale(.25)}
+.btn.closed[aria-disabled="true"]{opacity:1;filter:none;cursor:default;box-shadow:0 5px 0 rgba(90,60,20,.3)}
 .menu li.foc{flex-wrap:wrap}
 .tops{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 2px;font-size:clamp(12px,1.9svh,15px);color:#5c3d2b}
 .chip{font-family:"Varela Round",Arial,sans-serif;font-size:inherit;color:var(--dark);background:#fffaf0;border:1.5px solid #c8a24d;border-radius:999px;padding:1px 11px;cursor:pointer}
@@ -302,6 +303,7 @@ button.btn{border:0;cursor:pointer}
     cart={lines:lines,items:items,total:total};
     totalEl.textContent=total+' ש״ח';
     badgeEl.textContent = closed ? 'המלאי אזל' : (remaining!==null && remaining<=6 && hasCounting) ? (remaining===1 ? 'נותר לחם אחד' : 'נותרו '+remaining+' לחמים') : 'המלאי מוגבל';
+    btn.classList.toggle('closed',closed);
     if(closed){ btn.setAttribute('aria-disabled','true'); btn.textContent='המלאי נגמר, נסו בשבוע הבא'; }
     else if(total>0){ btn.removeAttribute('aria-disabled'); btn.textContent='שלח הזמנה'; }
     else { btn.setAttribute('aria-disabled','true'); btn.textContent='בחרו מוצרים להזמנה'; }
